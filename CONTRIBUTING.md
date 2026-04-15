@@ -17,6 +17,10 @@ Improvements to the SKILL.md prompt are welcome — open a PR with before/after 
 
 Small focused change > big rewrite. Caveman like simple.
 
+## VS Code extension
+
+The editor extension lives in [`editors/vscode-caveman/`](editors/vscode-caveman/). Change TypeScript, `package.json`, and that folder’s `README.md` there. Do not hand-edit CI-synced SKILL copies to wire the extension.
+
 ## Ideas
 
 See [issues labeled `good first issue`](../../issues?q=label%3A%22good+first+issue%22) for starter tasks.

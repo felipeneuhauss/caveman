@@ -1,0 +1,71 @@
+{
+  "name": "caveman-vscode",
+  "displayName": "Caveman (workspace)",
+  "description": "Editor commands for the Caveman repo: copy agent prompts from commands/*.toml and run caveman-compress.",
+  "version": "0.1.0",
+  "publisher": "caveman",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JuliusBrussee/caveman"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["workspaceContains:**/caveman-compress/scripts/__main__.py"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "caveman.compressActiveFile",
+        "title": "Caveman: Compress Active File (caveman-compress)"
+      },
+      {
+        "command": "caveman.compressSelectionToNewDocument",
+        "title": "Caveman: Compress Selection (temp file → new editor)"
+      },
+      {
+        "command": "caveman.copyModePrompt",
+        "title": "Caveman: Copy Mode Prompt (/caveman …)"
+      },
+      {
+        "command": "caveman.copyCommitPrompt",
+        "title": "Caveman: Copy Commit Message Prompt"
+      },
+      {
+        "command": "caveman.copyReviewPrompt",
+        "title": "Caveman: Copy Code Review Prompt"
+      },
+      {
+        "command": "caveman.openHelpSkill",
+        "title": "Caveman: Open caveman-help SKILL"
+      }
+    ],
+    "configuration": {
+      "title": "Caveman",
+      "properties": {
+        "caveman.pythonPath": {
+          "type": "string",
+          "default": "python3",
+          "description": "Python executable used to run caveman-compress (python3 -m scripts …)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -p . --watch",
+    "lint": "eslint .",
+    "package": "npm run compile && npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "eslint": "^9.39.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.18.0"
+  }
+}

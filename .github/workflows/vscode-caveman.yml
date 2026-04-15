@@ -1,0 +1,29 @@
+name: vscode-caveman
+
+on:
+  pull_request:
+    paths:
+      - "editors/vscode-caveman/**"
+      - ".github/workflows/vscode-caveman.yml"
+  push:
+    branches: [main]
+    paths:
+      - "editors/vscode-caveman/**"
+      - ".github/workflows/vscode-caveman.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: editors/vscode-caveman
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: editors/vscode-caveman/package-lock.json
+      - run: npm ci
+      - run: npm run compile
+      - run: npm run lint
